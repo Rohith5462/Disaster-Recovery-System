@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Disaster Recovery Dashboard</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #101827;
+            color: white;
+            padding: 40px;
+        }
+
+        h1 {
+            color: #38bdf8;
+        }
+
+        .container {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            background: #1e293b;
+            padding: 25px;
+            border-radius: 12px;
+            min-width: 220px;
+        }
+
+        button {
+            background: #0284c7;
+            color: white;
+            border: none;
+            padding: 13px 22px;
+            margin: 10px 10px 10px 0;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .restore {
+            background: #16a34a;
+        }
+
+        li {
+            padding: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Disaster Recovery Management System</h1>
+
+    <p>Automated Backup and Recovery Dashboard</p>
+
+    <div class="container">
+
+        <div class="card">
+            <h3>Total Backups</h3>
+            <h1>{{ total_backups }}</h1>
+        </div>
+
+        <div class="card">
+            <h3>Latest Backup</h3>
+            <p>{{ latest_backup }}</p>
+        </div>
+
+        <div class="card">
+            <h3>System Status</h3>
+            <h2 style="color:lightgreen">Active</h2>
+        </div>
+
+    </div>
+
+    <br>
+
+    <h2>Backup Operations</h2>
+
+    <a href="/backup">
+        <button>Create Backup</button>
+    </a>
+
+    <a href="/restore"
+       onclick="return confirm('Restore the latest backup?')">
+        <button class="restore">Restore Backup</button>
+    </a>
+
+    <h2>Backup History</h2>
+
+    <ul>
+        {% for backup in backup_list %}
+            <li>{{ backup.name }}</li>
+        {% else %}
+            <li>No backups available</li>
+        {% endfor %}
+    </ul>
+
+</body>
+</html>

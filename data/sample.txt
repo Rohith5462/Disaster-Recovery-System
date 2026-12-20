@@ -1,0 +1,8 @@
+AUTOMATED DISASTER RECOVERY SYSTEM
+
+This is our important project data.
+
+Project: Disaster Recovery and Backup Management
+Purpose: Testing automatic backup and recovery.
+
+This file must be protected by our backup system.
