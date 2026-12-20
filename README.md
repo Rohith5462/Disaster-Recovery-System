@@ -74,3 +74,6 @@ Rohith G.
 
 ## Repository
 https://github.com/Rohith5462/Disaster-Recovery-System
+
+## Application Dashboard
+![Disaster Recovery Dashboard](screenshots/dashboard.png)
