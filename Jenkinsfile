@@ -2,10 +2,22 @@
 pipeline {
     agent any
 
+    options {
+        skipDefaultCheckout(true)
+    }
+
     stages {
         stage('Checkout') {
+            stage('Checkout') {
+    steps {
+        checkout scm
+        echo 'Source code downloaded successfully!'
+    }
+}
             steps {
-                echo 'Starting Disaster Recovery Pipeline'
+                deleteDir()
+                checkout scm
+                echo 'GitHub checkout successful!'
             }
         }
 
@@ -38,7 +50,7 @@ pipeline {
 
     post {
         success {
-            echo 'Disaster Recovery CI/CD Pipeline Successful!'
+            echo 'Disaster Recovery Pipeline Successful!'
         }
 
         failure {
